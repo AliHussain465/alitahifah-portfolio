@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Tahifah — Building Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --stone:   #F7F5F2;
+      --ink:     #1A1A1A;
+      --slate:   #4A5568;
+      --mist:    #E8E4DF;
+      --accent:  #2D6A4F;      /* deep forest green — engineering, precision */
+      --accent2: #52B788;      /* lighter complement */
+      --rule:    #D1CBC3;
+      --white:   #FFFFFF;
+      --ff-disp: 'DM Serif Display', Georgia, serif;
+      --ff-body: 'Inter', system-ui, sans-serif;
+      --ff-mono: 'Space Mono', monospace;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--stone);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(247,245,242,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+    .nav-logo {
+      font-family: var(--ff-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--slate);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0; height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Blueprint grid — the signature element */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--rule) 1px, transparent 1px),
+        linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 70% 50%, transparent 40%, rgba(247,245,242,0.92) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--ff-disp);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.8rem;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--slate);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      transition: all 0.22s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border: 1.5px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: #235c40;
+      border-color: #235c40;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(45,106,79,0.25);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .btn-ghost:hover {
+      background: var(--ink);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+    .hero-metrics {
+      position: absolute; right: 4rem; bottom: 4rem; z-index: 1;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      text-align: right;
+    }
+    .metric { display: flex; flex-direction: column; }
+    .metric-val {
+      font-family: var(--ff-disp);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .metric-label {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    /* ─── SECTIONS ───────────────────────────────────────── */
+    section { padding: 6rem 4rem; }
+    .section-head {
+      display: flex; align-items: baseline; gap: 1.2rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-tag {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.2rem 0.6rem;
+      white-space: nowrap;
+    }
+    .section-title {
+      font-family: var(--ff-disp);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+    hr.section-rule {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 0 4rem 0;
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--slate);
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+    .about-text p strong { color: var(--ink); font-weight: 600; }
+    .about-side { }
+    .info-block {
+      border-top: 1px solid var(--rule);
+      padding: 1.1rem 0;
+    }
+    .info-block:last-child { border-bottom: 1px solid var(--rule); }
+    .info-label {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .info-val {
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ─── SKILLS ─────────────────────────────────────────── */
+    #skills { background: var(--stone); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-3px);
+    }
+    .skill-icon {
+      width: 36px; height: 36px;
+      background: #E8F4ED;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+    .skill-tools {
+      font-size: 0.8rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* ─── PROJECTS ───────────────────────────────────────── */
+    #projects { background: var(--ink); color: var(--stone); }
+    #projects .section-title { color: var(--stone); }
+    #projects .section-tag { color: var(--accent2); border-color: var(--accent2); }
+    .projects-list { display: flex; flex-direction: column; gap: 2px; }
+    .project-item {
+      background: #242424;
+      border: 1px solid #2e2e2e;
+      padding: 2.4rem 2.8rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+      transition: background 0.22s, border-color 0.22s;
+      cursor: default;
+    }
+    .project-item:hover {
+      background: #2A2A2A;
+      border-color: var(--accent2);
+    }
+    .project-badge {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.8rem;
+    }
+    .project-title {
+      font-family: var(--ff-disp);
+      font-size: 1.7rem;
+      line-height: 1.2;
+      color: var(--stone);
+      margin-bottom: 1rem;
+    }
+    .project-desc {
+      font-size: 0.92rem;
+      color: #9CA3AF;
+      line-height: 1.75;
+      max-width: 680px;
+      margin-bottom: 1.5rem;
+    }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .tag {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid #3D3D3D;
+      color: #9CA3AF;
+    }
+    .project-action {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
+    }
+    .btn-file {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--accent2);
+      color: var(--accent2);
+      background: transparent;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-file:hover {
+      background: var(--accent2);
+      color: var(--ink);
+    }
+    .btn-file svg { flex-shrink: 0; }
+
+    /* ─── PROJECT PREVIEWS ───────────────────────────────── */
+    .project-previews {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .preview-slot {
+      flex: 1;
+      aspect-ratio: 16 / 10;
+      border: 1.5px dashed #3D3D3D;
+      border-radius: 2px;
+      background: #1C1C1C;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      overflow: hidden;
+      position: relative;
+    }
+    .preview-slot:hover {
+      border-color: var(--accent2);
+      background: #222;
+    }
+    .preview-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .preview-slot-label {
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+      pointer-events: none;
+    }
+    .preview-slot svg {
+      color: #444;
+      pointer-events: none;
+    }
+    .preview-slot input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ─── DOWNLOAD DOCS ──────────────────────────────────── */
+    #documents { background: var(--mist); }
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .doc-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .doc-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .doc-icon {
+      width: 44px; height: 44px;
+      background: #E8F4ED;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px;
+      font-size: 1.2rem;
+    }
+    .doc-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .doc-desc {
+      font-size: 0.84rem;
+      color: var(--slate);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .doc-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: auto;
+      transition: gap 0.2s;
+    }
+    .doc-link:hover { gap: 0.7rem; }
+
+    /* ─── CONTACT ────────────────────────────────────────── */
+    #contact { background: var(--white); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-heading {
+      font-family: var(--ff-disp);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .contact-sub {
+      color: var(--slate);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.9rem;
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid var(--rule);
+      background: var(--stone);
+    }
+    .contact-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: #EEF6F2;
+    }
+    .contact-link svg { color: var(--accent); flex-shrink: 0; }
+    .contact-right {
+      padding-top: 0.5rem;
+    }
+    .availability-card {
+      background: var(--stone);
+      border: 1px solid var(--rule);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .avail-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      margin-right: 0.5rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .avail-status {
+      font-family: var(--ff-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+    .avail-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .avail-sub {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--stone);
+    }
+    .footer-name {
+      font-family: var(--ff-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.8rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { padding: 7rem 1.8rem 4rem; }
+      .hero-metrics { position: static; margin-top: 3rem; flex-direction: row; gap: 2rem; text-align: left; }
+      section { padding: 4rem 1.8rem; }
+      hr.section-rule { margin: 0 1.8rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-item { grid-template-columns: 1fr; }
+      .project-action { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+    /* ─── MOBILE ONLY: smaller, well-proportioned text ─────
+       (Desktop sizes above are untouched. These rules only
+       scale font-size down for narrow / phone screens so long
+       paragraphs don't look oversized. No text content changes.) */
+    @media (max-width: 600px) {
+      html { font-size: 14px; } /* shrinks all rem-based sizing proportionally on phones */
+      body { font-size: 0.95rem; line-height: 1.65; }
+      .hero h1 { font-size: 2.3rem; }
+      .hero-desc { font-size: 0.95rem; line-height: 1.7; max-width: 100%; }
+      .section-title { font-size: 1.7rem; }
+      .about-text p { font-size: 0.92rem; }
+      .project-title { font-size: 1.25rem; }
+      .project-desc { font-size: 0.85rem; line-height: 1.65; }
+      .doc-desc { font-size: 0.8rem; }
+      .contact-heading { font-size: 1.7rem; }
+      .contact-sub { font-size: 0.9rem; }
+    }
+    /* Phone in portrait orientation: keep only the name in the nav bar */
+    @media (max-width: 600px) and (orientation: portrait) {
+      .nav-links { display: none; }
+    }
+    /* Phone in landscape orientation: show the nav links again */
+    @media (max-height: 600px) and (orientation: landscape) {
+      .nav-links { display: flex; gap: 1.2rem; }
+    }
+    /* Featured Work preview images: stack vertically on phones so each
+       image is clearly visible instead of being squeezed side by side */
+    @media (max-width: 600px) {
+      .project-previews { flex-direction: column; }
+      .preview-slot { aspect-ratio: 16 / 9; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ─── EDIT SYSTEM ────────────────────────────────────── */
+    .edit-pencil-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px;
+      margin-left: 1.4rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .edit-pencil-btn:hover { background: var(--accent); color: var(--white); transform: rotate(-8deg); }
+    .nav-right { display: flex; align-items: center; }
+
+    .em-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(26,26,26,0.55);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .em-overlay[hidden] { display: none; }
+    .em-box {
+      background: var(--white);
+      max-width: 420px; width: 100%;
+      padding: 2.2rem 2rem;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .em-box h3 {
+      font-family: var(--ff-disp);
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+    .em-box .em-sub {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .em-field { margin-bottom: 1.1rem; }
+    .em-field label {
+      display: block;
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 0.45rem;
+    }
+    .em-field input, .em-field select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid var(--rule);
+      background: var(--stone);
+      font-family: var(--ff-body);
+      font-size: 0.92rem;
+      color: var(--ink);
+      border-radius: 2px;
+      outline: none;
+    }
+    .em-field input:focus, .em-field select:focus { border-color: var(--accent); }
+    .em-error {
+      color: #C0392B;
+      font-size: 0.74rem;
+      margin-top: 0.4rem;
+      min-height: 1em;
+    }
+    .em-actions { display: flex; gap: 0.8rem; margin-top: 1.6rem; }
+    .em-btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .em-btn:active { transform: translateY(1px); }
+    .em-btn-confirm { background: var(--accent); color: var(--white); border: 1.5px solid var(--accent); }
+    .em-btn-confirm:hover { background: #235c40; }
+    .em-btn-cancel { background: var(--white); color: var(--ink); border: 1.5px solid var(--rule); }
+    .em-btn-cancel:hover { border-color: var(--ink); }
+    .em-hint {
+      font-size: 0.72rem;
+      color: var(--slate);
+      margin-top: -0.6rem;
+      margin-bottom: 1.1rem;
+      line-height: 1.5;
+    }
+
+    /* Editable state */
+    body.em-editing [contenteditable="true"] {
+      outline: 1.5px dashed transparent;
+      border-radius: 2px;
+      transition: outline-color 0.15s, background 0.15s;
+      cursor: text;
+    }
+    body.em-editing [contenteditable="true"]:hover { outline-color: var(--accent2); }
+    body.em-editing [contenteditable="true"]:focus { outline: 1.5px solid var(--accent); background: rgba(82,183,136,0.08); }
+
+    .em-toolbar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: var(--ink);
+      color: var(--stone);
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 -6px 24px rgba(0,0,0,0.25);
+      flex-wrap: wrap;
+    }
+    .em-toolbar[hidden] { display: none; }
+    .em-toolbar-label {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-right: auto;
+    }
+    .em-tbtn {
+      padding: 0.65rem 1.3rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .em-tbtn-add { background: transparent; color: var(--stone); border: 1.5px solid #3D3D3D; }
+    .em-tbtn-add:hover { border-color: var(--accent2); color: var(--accent2); }
+    .em-tbtn-save { background: var(--accent2); color: var(--ink); border: 1.5px solid var(--accent2); font-weight: 600; }
+    .em-tbtn-save:hover { background: #6FCB9C; }
+    .em-tbtn-cancel { background: transparent; color: #9CA3AF; border: 1.5px solid #3D3D3D; }
+    .em-tbtn-cancel:hover { color: var(--stone); border-color: var(--stone); }
+    body.em-editing { padding-bottom: 4.5rem; }
+
+    .em-filebtn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      margin-left: 0.6rem;
+      cursor: pointer;
+      vertical-align: middle;
+      opacity: 0.85;
+    }
+    .em-filebtn:hover { opacity: 1; }
+
+    .em-layout-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+      margin-bottom: 1.1rem;
+    }
+    .em-layout-card {
+      border: 1.5px solid var(--rule);
+      padding: 0.9rem 0.8rem;
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--slate);
+      text-align: center;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .em-layout-card:hover, .em-layout-card.selected { border-color: var(--accent); color: var(--accent); }
+
+    .em-toast {
+      position: fixed; bottom: 5.5rem; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--accent2);
+      font-family: var(--ff-mono); font-size: 0.78rem; letter-spacing: 0.04em;
+      padding: 0.8rem 1.4rem; border-radius: 3px; z-index: 1100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 880px) {
+      .em-toolbar { justify-content: flex-start; }
+      .em-toolbar-label { width: 100%; margin-right: 0; margin-bottom: 0.3rem; }
+      .em-layout-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ──────────────────────────────────── -->
+  <nav id="nav">
+    <span class="nav-logo">ALI TAHIFAH</span>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#documents">Documents</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="edit-pencil-btn" id="editPencilBtn" title="Edit page" aria-label="Edit page">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Building Engineering Graduate · 2026</p>
+      <h1>Integrating <em>Building</em><br/>Systems into<br/>One Vision.</h1>
+      <p class="hero-desc">
+        I bring Architectural, Structural, MEP, Lighting, and Fire protection systems together in one BIM model to reduce clashes and deliver coordinated building designs.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 17l9 6 9-6M3 12l9 6 9-6"/></svg>
+          View Projects
+        </a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- ─── ABOUT ─────────────────────────────────── -->
+  <section id="about">
+    <div class="section-head reveal">
+      <span class="section-tag">01 · About</span>
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I recently graduated with a <strong>Bachelor of Building Engineering</strong> from Imam Abdulrahman Bin Faisal University (IAU), where I built a deep foundation in the full lifecycle of a building, Architectural, Structural, MEP, lighting, acoustics, and fire protection.
+        </p>
+        <p>
+          My studies gave me experience working with different building systems, including architectural, structural, HVAC, plumbing, electrical, lighting, acoustics, energy simulation, and fire protection. I learned how to coordinate all of these systems together to reduce clashes and improve the overall design.
+        </p>
+        <p>
+          My engineering background allows me to understand how building systems work together, from design drawings to on-site execution. I can read and coordinate architectural, structural, MEP, lighting, and fire protection drawings while ensuring that construction follows the design with minimal clashes and coordination issues.
+        </p>
+        <p>
+          I am currently based in Qatif, Saudi Arabia, and actively seeking my first professional opportunity where I can apply and grow the skills I have developed.
+        </p>
+      </div>
+      <div class="about-side reveal">
+        <div class="info-block">
+          <div class="info-label">Degree</div>
+          <div class="info-val">Bachelor of Building Engineering</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">University</div>
+          <div class="info-val">Imam Abdulrahman Bin Faisal University (IAU)</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Graduation</div>
+          <div class="info-val">June 2026</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Location</div>
+          <div class="info-val">Qatif, Eastern Province, Saudi Arabia</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Languages</div>
+          <div class="info-val">Arabic (Native) · English (Advanced)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- ─── SKILLS ────────────────────────────────── -->
+  <section id="skills">
+    <div class="section-head reveal">
+      <span class="section-tag">02 · Skills</span>
+      <h2 class="section-title">Technical Expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏗️</div>
+        <div class="skill-name">BIM & Documentation</div>
+        <div class="skill-tools">Revit · AutoCAD · Building Information Modeling · Architectural Documentation · 3D Modeling</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🧱</div>
+        <div class="skill-name">Structural Analysis</div>
+        <div class="skill-tools">ETABS · SAFE · STAAD Pro · Reinforced Concrete Design · Steel Structure Analysis</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌡️</div>
+        <div class="skill-name">MEP Systems</div>
+        <div class="skill-tools">Revit MEP · HVAC · Plumbing · Electrical Coordination · Building Services Integration</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Energy & Lighting</div>
+        <div class="skill-tools">DesignBuilder · DIALux · Energy Simulation · Daylighting Analysis · Thermal Performance</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔊</div>
+        <div class="skill-name">Acoustics</div>
+        <div class="skill-tools">Odeon · Sound Insulation Analysis · Reverberation Performance · Acoustic Modeling</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔥</div>
+        <div class="skill-name">Fire Protection & Safety</div>
+        <div class="skill-tools">Revit (Active Fire System Design) · Pyrosim & FDS (Fire Dynamics Simulator) · Passive Fire System Design · IAQ Assessment</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Project Management</div>
+        <div class="skill-tools">Cost Estimation · Quantity Takeoffs · Microsoft Excel · Technical Writing · Specification Writing</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🧪</div>
+        <div class="skill-name">Material Selection & Properties</div>
+        <div class="skill-tools">Building Materials Evaluation · Thermal & Mechanical Properties · Material Specification · Performance-Based Selection · Construction Materials Science</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- ─── PROJECTS ──────────────────────────────── -->
+  <section id="projects">
+    <div class="section-head reveal">
+      <span class="section-tag">03 · Projects</span>
+      <h2 class="section-title">Featured Work</h2>
+    </div>
+    <div class="projects-list">
+
+      <!-- Project 1: Graduation Project -->
+      <div class="project-item reveal">
+        <div>
+          <div class="project-badge">Graduation Project · 2025–2026 · Integrated BIM Design</div>
+          <h3 class="project-title">Nursing College Building | Complete BIM-Based Integrated Design</h3>
+          <p class="project-desc">
+            A full-scale, multi-disciplinary building design project for a four-storey nursing college covering 15,270 m² with 600 occupants. Each building system was designed using the appropriate engineering software and then coordinated with the other disciplines to produce a complete and well-integrated building design. architectural, structural, HVAC, plumbing, electrical, acoustics, lighting, fire protection, energy simulation, and cost estimation. This project represents the complete integration of all disciplines I studied throughout my degree, delivered as a fully integrated building design.
+          </p>
+          <p class="project-desc" style="margin-top: -0.5rem;">
+            Architectural design were performed in Revit & AutoCAD. Structural design and analysis were performed in ETABS, SAFE, and STAAD Pro for reinforced concrete and steel elements. HVAC systems were sized using manual calculation (Excel) & Duct Sizer and modelled in Revit. Energy performance was simulated in DesignBuilder with material selections validated for thermal and solar performance. Daylighting and artificial lighting design were carried out in DIALux. Room acoustics, reverberation time and speech intelligibility, were evaluated using Odeon. Active fire suppression systems including sprinkler and clean agent layouts were designed in Revit and simulated through fire simulation in Pyrosim. Project cost estimation and quantity schedules were compiled in Microsoft Excel.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Revit</span><span class="tag">AutoCAD</span>
+            <span class="tag">ETABS</span><span class="tag">SAFE</span>
+            <span class="tag">STAAD Pro</span>
+            <span class="tag">DesignBuilder</span><span class="tag">DIALux</span>
+            <span class="tag">Odeon</span><span class="tag">Pyrosim&FDS</span>
+            <span class="tag">Excel</span>
+          </div>
+          <div class="project-previews">
+            <div class="preview-slot">
+    <img src="assets/images/projects/graduation-project/PP01.png" alt="Project Preview 1">
+</div>
+            <div class="preview-slot">
+    <img src="assets/images/projects/graduation-project/PP02.png" alt="Project Preview 2">
+</div>
+            <div class="preview-slot">
+    <img src="assets/images/projects/graduation-project/PP03.png" alt="Project Preview 3">
+</div>
+          </div>
+        </div>
+        <div class="project-action">
+          <a href="https://drive.google.com/file/d/1u6B90LWfNWb6NijFX5rlA_m1bQsLcPQ0/view?usp=sharing" target="_blank" class="btn-file">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Open Full Project
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2: Graduation Research -->
+      <div class="project-item reveal">
+        <div>
+          <div class="project-badge">Graduation Research · 2025–2026 · Fire Suppression & IAQ Simulation</div>
+          <h3 class="project-title">Novec 1230 vs FM-200 | Indoor Air Quality & Occupant Safety Study</h3>
+          <p class="project-desc">
+            A simulation-based research study comparing two clean-agent fire suppression systems, Novec 1230 and FM-200, in a classroom fire scenario. Using PyroSim and Fire Dynamics Simulator (FDS), identical fire conditions were modelled in a nursing college classroom with 24 measurement points tracking seven IAQ parameters over time: oxygen, CO₂, CO, soot, visibility, air temperature, and nitrogen concentration.
+          </p>
+          <p class="project-desc" style="margin-top: -0.5rem;">
+            The study found that while FM-200 extinguished the fire faster (~121 s vs ~150 s for Novec 1230), it produced more severe hazardous conditions near the fire source, greater oxygen depletion, higher carbon monoxide concentration, higher soot accumulation, lower visibility, and a temperature spike exceeding 70 °C at point P07. Novec 1230 maintained more stable indoor air quality conditions throughout the evacuation period, supporting safer egress for occupants. The research contributes a comparative IAQ evaluation framework for selecting clean agents in occupied educational buildings.
+          </p>
+          <div class="project-tags">
+            <span class="tag">PyroSim&FDS</span><span class="tag">Excel</span>
+          </div>
+          <div class="project-previews">
+            <div class="preview-slot">
+    <img src="assets/images/projects/graduation-research/RP01.png" alt="Research Preview 1">
+</div>
+            <div class="preview-slot">
+    <img src="assets/images/projects/graduation-research/RP02.png" alt="Research Preview 2">
+</div>
+            <div class="preview-slot">
+    <img src="assets/images/projects/graduation-research/RP03.png" alt="Research Preview 3">
+</div>
+          </div>
+        </div>
+        <div class="project-action">
+          <a href="assets/documents/graduation-research.pdf" target="_blank" class="btn-file">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Open Research Paper
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-rule" style="border-color: #2e2e2e; margin: 0 0 0;" />
+
+  <!-- ─── DOCUMENTS ──────────────────────────────── -->
+  <section id="documents">
+    <div class="section-head reveal">
+      <span class="section-tag">04 · Documents</span>
+      <h2 class="section-title">Featured Documents</h2>
+    </div>
+    <div class="docs-grid" style="max-width: 900px; margin: 0 auto;">
+      <div class="doc-card reveal">
+        <div class="doc-icon">📄</div>
+        <div class="doc-title">Resume / CV</div>
+        <div class="doc-desc">Professional summary of my technical skills, software proficiencies, and academic background in Building Engineering.</div>
+        <a href="assets/documents/resume.pdf" target="_blank" class="doc-link">
+          Open Resume
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="doc-card reveal">
+        <div class="doc-icon">🏛️</div>
+        <div class="doc-title">Graduation Project</div>
+        <div class="doc-desc">Complete BIM-integrated design of a Nursing College building: architectural, structural, MEP, lighting, acoustics, fire protection, energy simulation, and cost estimation.</div>
+        <a href="https://drive.google.com/file/d/1u6B90LWfNWb6NijFX5rlA_m1bQsLcPQ0/view?usp=sharing" target="_blank" class="doc-link">
+          Open Full Project
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="doc-card reveal">
+        <div class="doc-icon">🔬</div>
+        <div class="doc-title">Graduation Research</div>
+        <div class="doc-desc">Research Paper: Simulation-Based Indoor Air Quality and Occupant Safety Assessment of Novec 1230 Compared with FM-200 in a Classroom Fire Scenario</div>
+        <a href="assets/documents/graduation-research.pdf" target="_blank" class="doc-link">
+          Open Research Paper
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- ─── CONTACT ───────────────────────────────── -->
+  <section id="contact">
+    <div class="section-head reveal">
+      <span class="section-tag">05 · Contact</span>
+      <h2 class="section-title">Let's Contact</h2>
+    </div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <h3 class="contact-heading">Open to new opportunities and conversations.</h3>
+        <p class="contact-sub">
+          Whether you are looking for a motivated Building Engineering graduate, want to discuss a project, or simply want to connect, I would love to hear from you. Reach out through any of the channels below.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:alitahifah@outlook.com" class="contact-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            alitahifah@outlook.com
+          </a>
+          <a href="tel:+966549722172" class="contact-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.13 3.18 2 2 0 012.1 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +966549722172
+          </a>
+          <a href="https://www.linkedin.com/in/ali-tahifah-09b026416?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            linkedin.com/in/alitahifah
+          </a>
+        </div>
+      </div>
+      <div class="contact-right reveal">
+        <div class="availability-card">
+          <div class="avail-status"><span class="avail-dot"></span>Status</div>
+          <div class="avail-text">Available for Full-Time Positions</div>
+          <div class="avail-sub">Actively seeking my first professional role in Building Engineering, BIM, or related fields in Saudi Arabia.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────── -->
+  <footer>
+    <span class="footer-name">ALI TAHIFAH · BUILDING ENGINEER</span>
+    <span class="footer-copy">© 2026 · Qatif, Saudi Arabia</span>
+  </footer>
+
+  <!-- ─── EDIT MODE: AUTH MODAL ───────────────────── -->
+  <div class="em-overlay" id="emAuthOverlay" hidden>
+    <div class="em-box">
+      <h3>Edit Mode</h3>
+      <p class="em-sub">أدخل بيانات GitHub وكلمة المرور لفتح وضع التعديل.</p>
+
+      <div class="em-field">
+        <label for="emRepo">GitHub Repository (owner/repo)</label>
+        <input type="text" id="emRepo" placeholder="username/repo-name" autocomplete="off" />
+      </div>
+      <div class="em-field">
+        <label for="emBranch">Branch</label>
+        <input type="text" id="emBranch" placeholder="main" autocomplete="off" />
+      </div>
+      <div class="em-field">
+        <label for="emPath">File Path</label>
+        <input type="text" id="emPath" placeholder="index.html" autocomplete="off" />
+      </div>
+      <div class="em-field">
+        <label for="emToken">GitHub Token</label>
+        <input type="password" id="emToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" />
+      </div>
+      <p class="em-hint">⚠ التوكن لا يُحفظ أبداً، فقط يُستخدم في هذه الجلسة لرفع وحفظ التعديلات. تحتاج تدخله من جديد كل مرة.</p>
+      <div class="em-field">
+        <label for="emPassword">Password</label>
+        <input type="password" id="emPassword" placeholder="••••••••" autocomplete="off" />
+      </div>
+      <div class="em-error" id="emAuthError"></div>
+
+      <div class="em-actions">
+        <button class="em-btn em-btn-cancel" id="emAuthCancel">Cancel</button>
+        <button class="em-btn em-btn-confirm" id="emAuthConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── EDIT MODE: ADD SECTION MODAL ────────────── -->
+  <div class="em-overlay" id="emAddOverlay" hidden>
+    <div class="em-box">
+      <h3>إضافة قسم جديد</h3>
+      <p class="em-sub">اختر تنسيق القسم الجديد من التنسيقات الموجودة في الصفحة.</p>
+      <div class="em-layout-grid" id="emLayoutGrid">
+        <div class="em-layout-card" data-layout="about">About Style<br/>(نص + معلومات)</div>
+        <div class="em-layout-card" data-layout="skills">Skills Style<br/>(بطاقات شبكية)</div>
+        <div class="em-layout-card" data-layout="projects">Projects Style<br/>(قائمة عناصر)</div>
+        <div class="em-layout-card" data-layout="documents">Documents Style<br/>(بطاقات مستندات)</div>
+      </div>
+      <div class="em-field">
+        <label for="emSectionTitle">عنوان القسم</label>
+        <input type="text" id="emSectionTitle" placeholder="مثال: Certifications" autocomplete="off" />
+      </div>
+      <div class="em-error" id="emAddError"></div>
+      <div class="em-actions">
+        <button class="em-btn em-btn-cancel" id="emAddCancel">Cancel</button>
+        <button class="em-btn em-btn-confirm" id="emAddConfirm">Add Section</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── EDIT MODE: TOOLBAR ───────────────────────── -->
+  <div class="em-toolbar" id="emToolbar" hidden>
+    <span class="em-toolbar-label">Edit Mode Active</span>
+    <button class="em-tbtn em-tbtn-add" id="emAddSectionBtn">+ Add Section</button>
+    <button class="em-tbtn em-tbtn-cancel" id="emCancelBtn">Cancel</button>
+    <button class="em-tbtn em-tbtn-save" id="emSaveBtn">Save</button>
+  </div>
+
+  <!-- ─── JS ───────────────────────────────────── -->
+  <script>
+    // Preview image loader
+    function loadPreview(input) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const slot = input.closest('.preview-slot');
+        // Remove existing image if any
+        const existing = slot.querySelector('img');
+        if (existing) existing.remove();
+        // Hide label and icon
+        slot.querySelectorAll('svg, .preview-slot-label').forEach(el => el.style.opacity = '0');
+        // Insert image
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        slot.insertBefore(img, slot.querySelector('input'));
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ════════════════════════════════════════════════════
+       EDIT MODE ENGINE
+       ════════════════════════════════════════════════════ */
+    (function () {
+      const PAGE_PASSWORD = "Tahifah0549722172%";
+      let ghToken = "";          // never persisted — memory only
+      let ghRepo = "", ghBranch = "main", ghPath = "index.html";
+      let pendingUploads = [];   // {el, attr, dataUrl, filename}
+      let editing = false;
+
+      const $ = (id) => document.getElementById(id);
+      const authOverlay = $("emAuthOverlay");
+      const addOverlay = $("emAddOverlay");
+      const toolbar = $("emToolbar");
+
+      // Prefill non-secret repo config from localStorage
+      function loadConfig() {
+        ghRepo = localStorage.getItem("em_repo") || "";
+        ghBranch = localStorage.getItem("em_branch") || "main";
+        ghPath = localStorage.getItem("em_path") || "index.html";
+        $("emRepo").value = ghRepo;
+        $("emBranch").value = ghBranch;
+        $("emPath").value = ghPath;
+      }
+      function saveConfig() {
+        localStorage.setItem("em_repo", ghRepo);
+        localStorage.setItem("em_branch", ghBranch);
+        localStorage.setItem("em_path", ghPath);
+      }
+
+      function showToast(msg) {
+        const t = document.createElement("div");
+        t.className = "em-toast";
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3200);
+      }
+
+      /* ── Auth modal open/close ── */
+      $("editPencilBtn").addEventListener("click", () => {
+        loadConfig();
+        $("emToken").value = "";
+        $("emPassword").value = "";
+        $("emAuthError").textContent = "";
+        authOverlay.hidden = false;
+      });
+      $("emAuthCancel").addEventListener("click", () => { authOverlay.hidden = true; });
+
+      $("emAuthConfirm").addEventListener("click", () => {
+        const pass = $("emPassword").value;
+        const repo = $("emRepo").value.trim();
+        const branch = $("emBranch").value.trim() || "main";
+        const path = $("emPath").value.trim() || "index.html";
+        const token = $("emToken").value.trim();
+
+        if (pass !== PAGE_PASSWORD) {
+          $("emAuthError").textContent = "كلمة السر غير صحيحة.";
+          return;
+        }
+        if (!repo || !token) {
+          $("emAuthError").textContent = "الرجاء تعبئة Repository و GitHub Token.";
+          return;
+        }
+        ghRepo = repo; ghBranch = branch; ghPath = path; ghToken = token;
+        saveConfig();
+        authOverlay.hidden = true;
+        enterEditMode();
+      });
+
+      /* ── Editable text selectors ── */
+      const EDITABLE_SELECTOR = [
+        ".hero-eyebrow", ".hero h1", ".hero-desc", ".metric-val", ".metric-label",
+        ".section-tag", ".section-title", ".about-text p", ".info-label", ".info-val",
+        ".skill-name", ".skill-tools", ".project-badge", ".project-title",
+        ".project-desc", ".tag", ".doc-title", ".doc-desc", ".contact-heading",
+        ".contact-sub", ".avail-text", ".avail-sub", ".footer-name", ".footer-copy",
+        ".nav-logo", ".nav-links a"
+      ].join(", ");
+
+      function enterEditMode() {
+        editing = true;
+        document.body.classList.add("em-editing");
+        toolbar.hidden = false;
+        $("editPencilBtn").style.display = "none";
+
+        document.querySelectorAll(EDITABLE_SELECTOR).forEach(el => {
+          el.setAttribute("contenteditable", "true");
+          el.dataset.emEditable = "1";
+        });
+
+        // contact links text (keep href editable too via simple prompt icon could be added,
+        // but per scope we keep link text editable)
+        document.querySelectorAll(".contact-link").forEach(el => {
+          el.setAttribute("contenteditable", "true");
+          el.dataset.emEditable = "1";
+        });
+
+        attachFileChangeButtons();
+      }
+
+      function exitEditMode(discard) {
+        editing = false;
+        document.body.classList.remove("em-editing");
+        toolbar.hidden = true;
+        $("editPencilBtn").style.display = "";
+        document.querySelectorAll('[data-em-editable="1"]').forEach(el => {
+          el.removeAttribute("contenteditable");
+          delete el.dataset.emEditable;
+        });
+        document.querySelectorAll(".em-filebtn").forEach(b => b.remove());
+        pendingUploads = [];
+        ghToken = ""; // wipe token from memory
+        if (discard) location.reload();
+      }
+
+      $("emCancelBtn").addEventListener("click", () => exitEditMode(true));
+
+      /* ── Add "change file" buttons next to PDF/doc links ── */
+      function attachFileChangeButtons() {
+        document.querySelectorAll(".btn-file, .doc-link").forEach(a => {
+          if (a.dataset.emHasBtn) return;
+          a.dataset.emHasBtn = "1";
+          const btn = document.createElement("span");
+          btn.className = "em-filebtn";
+          btn.title = "تغيير الملف";
+          btn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+          btn.addEventListener("click", (e) => {
+            e.preventDefault(); e.stopPropagation();
+            const input = document.createElement("input");
+            input.type = "file"; input.accept = "application/pdf,image/*";
+            input.onchange = () => {
+              if (!input.files[0]) return;
+              const file = input.files[0];
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                pendingUploads.push({ el: a, attr: "href", dataUrl: ev.target.result, filename: file.name });
+                showToast("سيتم رفع الملف عند الضغط على Save");
+              };
+              reader.readAsDataURL(file);
+            };
+            input.click();
+          });
+          a.appendChild(btn);
+        });
+      }
+
+      // Hook image preview slots so uploaded images become pending uploads too
+      const origLoadPreview = window.loadPreview;
+      window.loadPreview = function (input) {
+        if (!input.files || !input.files[0]) return;
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const slot = input.closest(".preview-slot");
+          const existing = slot.querySelector("img");
+          if (existing) existing.remove();
+          slot.querySelectorAll("svg, .preview-slot-label").forEach(el => el.style.opacity = "0");
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          slot.insertBefore(img, slot.querySelector("input"));
+          if (editing) {
+            pendingUploads.push({ el: img, attr: "src", dataUrl: e.target.result, filename: file.name });
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+
+      /* ── Add Section ── */
+      let selectedLayout = null;
+      $("emAddSectionBtn").addEventListener("click", () => {
+        selectedLayout = null;
+        document.querySelectorAll(".em-layout-card").forEach(c => c.classList.remove("selected"));
+        $("emSectionTitle").value = "";
+        $("emAddError").textContent = "";
+        addOverlay.hidden = false;
+      });
+      $("emAddCancel").addEventListener("click", () => { addOverlay.hidden = true; });
+      document.querySelectorAll(".em-layout-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".em-layout-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          selectedLayout = card.dataset.layout;
+        });
+      });
+
+      function slugify(str) {
+        return "section-" + str.toLowerCase().trim()
+          .replace(/[^a-z0-9\u0600-\u06FF\s-]/g, "")
+          .replace(/\s+/g, "-")
+          .slice(0, 40) || ("section-" + Date.now());
+      }
+
+      const LAYOUTS = {
+        about: (id, title) => `
+  <section id="${id}">
+    <div class="section-head reveal">
+      <span class="section-tag" contenteditable="true" data-em-editable="1">New · Section</span>
+      <h2 class="section-title" contenteditable="true" data-em-editable="1">${title}</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p contenteditable="true" data-em-editable="1">اكتب النص هنا...</p>
+      </div>
+      <div class="about-side reveal">
+        <div class="info-block">
+          <div class="info-label" contenteditable="true" data-em-editable="1">Label</div>
+          <div class="info-val" contenteditable="true" data-em-editable="1">Value</div>
+        </div>
+      </div>
+    </div>
+  </section>`,
+        skills: (id, title) => `
+  <section id="${id}">
+    <div class="section-head reveal">
+      <span class="section-tag" contenteditable="true" data-em-editable="1">New · Section</span>
+      <h2 class="section-title" contenteditable="true" data-em-editable="1">${title}</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">★</div>
+        <div class="skill-name" contenteditable="true" data-em-editable="1">Item Name</div>
+        <div class="skill-tools" contenteditable="true" data-em-editable="1">Details here</div>
+      </div>
+    </div>
+  </section>`,
+        projects: (id, title) => `
+  <section id="${id}">
+    <div class="section-head reveal">
+      <span class="section-tag" contenteditable="true" data-em-editable="1">New · Section</span>
+      <h2 class="section-title" contenteditable="true" data-em-editable="1">${title}</h2>
+    </div>
+    <div class="projects-list">
+      <div class="project-item reveal">
+        <div>
+          <div class="project-badge" contenteditable="true" data-em-editable="1">Badge text</div>
+          <h3 class="project-title" contenteditable="true" data-em-editable="1">Item Title</h3>
+          <p class="project-desc" contenteditable="true" data-em-editable="1">Description here...</p>
+        </div>
+      </div>
+    </div>
+  </section>`,
+        documents: (id, title) => `
+  <section id="${id}">
+    <div class="section-head reveal">
+      <span class="section-tag" contenteditable="true" data-em-editable="1">New · Section</span>
+      <h2 class="section-title" contenteditable="true" data-em-editable="1">${title}</h2>
+    </div>
+    <div class="docs-grid" style="max-width: 900px; margin: 0 auto;">
+      <div class="doc-card reveal">
+        <div class="doc-icon">📄</div>
+        <div class="doc-title" contenteditable="true" data-em-editable="1">Document Title</div>
+        <div class="doc-desc" contenteditable="true" data-em-editable="1">Description...</div>
+        <a href="#" target="_blank" class="doc-link" contenteditable="true" data-em-editable="1">Open</a>
+      </div>
+    </div>
+  </section>`
+      };
+
+      $("emAddConfirm").addEventListener("click", () => {
+        const title = $("emSectionTitle").value.trim();
+        if (!selectedLayout) { $("emAddError").textContent = "اختر تنسيق القسم."; return; }
+        if (!title) { $("emAddError").textContent = "اكتب عنوان القسم."; return; }
+
+        const id = slugify(title);
+        const html = LAYOUTS[selectedLayout](id, title);
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = html.trim();
+        const newSection = wrapper.firstElementChild;
+        const hr = document.createElement("hr");
+        hr.className = "section-rule";
+
+        const contactSection = document.getElementById("contact");
+        const contactHr = contactSection.previousElementSibling; // hr before contact
+        contactSection.parentNode.insertBefore(hr, contactHr ? contactHr : contactSection);
+        contactSection.parentNode.insertBefore(newSection, hr);
+
+        // Add nav link
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#" + id;
+        a.textContent = title;
+        a.setAttribute("contenteditable", "true");
+        a.dataset.emEditable = "1";
+        li.appendChild(a);
+        document.getElementById("navLinks").appendChild(li);
+
+        // Observe reveal for the new section
+        newSection.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        attachFileChangeButtons();
+        addOverlay.hidden = true;
+        showToast("تمت إضافة القسم — لا تنسَ الضغط على Save");
+      });
+
+      /* ── GitHub API helpers ── */
+      function b64EncodeUnicode(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+      async function ghGetSha(path) {
+        const res = await fetch(`https://api.github.com/repos/${ghRepo}/contents/${encodeURIComponent(path)}?ref=${ghBranch}`, {
+          headers: { Authorization: `token ${ghToken}`, Accept: "application/vnd.github+json" }
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error("GitHub: تعذر قراءة الملف (" + res.status + ")");
+        const data = await res.json();
+        return data.sha;
+      }
+      async function ghPutFile(path, base64Content, message) {
+        const sha = await ghGetSha(path);
+        const body = { message, content: base64Content, branch: ghBranch };
+        if (sha) body.sha = sha;
+        const res = await fetch(`https://api.github.com/repos/${ghRepo}/contents/${encodeURIComponent(path)}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `token ${ghToken}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error("GitHub: فشل الحفظ — " + (err.message || res.status));
+        }
+        return res.json();
+      }
+
+      async function uploadPendingFiles() {
+        for (const item of pendingUploads) {
+          const base64 = item.dataUrl.split(",")[1];
+          const cleanName = item.filename.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const assetPath = `assets/${Date.now()}-${cleanName}`;
+          await ghPutFile(assetPath, base64, `Upload asset: ${cleanName}`);
+          item.el.setAttribute(item.attr, assetPath);
+        }
+        pendingUploads = [];
+      }
+
+      /* ── Save ── */
+      $("emSaveBtn").addEventListener("click", async () => {
+        const btn = $("emSaveBtn");
+        const originalText = btn.textContent;
+        btn.textContent = "Saving...";
+        btn.disabled = true;
+        try {
+          await uploadPendingFiles();
+
+          // Clean a serialized clone (strip edit-mode-only attrs/elements)
+          const clone = document.documentElement.cloneNode(true);
+          clone.querySelectorAll('[data-em-editable]').forEach(el => {
+            el.removeAttribute("contenteditable");
+            el.removeAttribute("data-em-editable");
+          });
+          clone.querySelectorAll(".em-filebtn").forEach(el => el.remove());
+          clone.querySelectorAll("[data-em-has-btn]").forEach(el => el.removeAttribute("data-em-has-btn"));
+          const cBody = clone.querySelector("body");
+          cBody.classList.remove("em-editing");
+          const toolbarClone = clone.querySelector("#emToolbar");
+          if (toolbarClone) toolbarClone.setAttribute("hidden", "");
+          const pencilClone = clone.querySelector("#editPencilBtn");
+          if (pencilClone) pencilClone.style.display = "";
+
+          const finalHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+          const base64 = b64EncodeUnicode(finalHtml);
+          await ghPutFile(ghPath, base64, "Update portfolio content via edit mode");
+
+          showToast("تم الحفظ بنجاح ✓");
+          setTimeout(() => exitEditMode(false), 600);
+        } catch (err) {
+          showToast(err.message || "حدث خطأ أثناء الحفظ");
+        } finally {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
